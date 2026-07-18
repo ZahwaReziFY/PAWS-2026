@@ -49,3 +49,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Jalankan pergantian film otomatis setiap 6 detik sekali
     setInterval(changeHeroMovie, 4500);
+    
+    const playButton = document.getElementById("btn-play");
+    if (playButton) {
+        playButton.addEventListener("click", () => {
+            const activeTitle = heroTitle.textContent.trim();
+            alert(`Memutar Film: ${activeTitle}...\nSelamat menyaksikan di BikiniStream! 🍿`);
+        });
+    }
+
+    const detailButtons = document.querySelectorAll(".btn-detail");
+    detailButtons.forEach(button => {
+        button.addEventListener("click", (event) => {
+            const movieName = event.target.getAttribute("data-movie");
+            let message = "";
+            switch(movieName) {
+                case "SpongeBob":
+                    message = "Membuka detail episode SpongeBob SquarePants saat berburu ubur-ubur secara ilegal.";
+                    break;
+                case "Patrick":
+                    message = "Membuka detail film dokumenter filosofis Patrick Star mengenai seni tidak melakukan apa-apa.";
+                    break;
+                case "Squidward":
+                    message = "Membuka konser spesial grup musik legendaris pimpinan Squidward Tentacles di Bubble Bowl.";
+                    break;
+                default:
+                    message = "Membuka detail informasi film.";
+            }
+            alert(message);
+        });
+    });
+});
